@@ -1,10 +1,10 @@
-# .ai/skills/
+# ai/skills/
 
 > **Learned patterns & techniques** — HOW-TO reference, reusable across sessions.
 
 ## Purpose
 
-Skills define the **role/persona** the AI takes and the **decision heuristics** it follows when executing a workflow. They are NOT code snippets (those live in `.ai/reference/`).
+Skills define the **role/persona** the AI takes and the **decision heuristics** it follows when executing a workflow. They are NOT code snippets (those live in `ai/reference/`).
 
 - **Role** = WHO you are, what you prioritize, how you think
 - **Decisions** = WHEN to choose approach A vs B, based on signals in the data
@@ -12,7 +12,7 @@ Skills define the **role/persona** the AI takes and the **decision heuristics** 
 ## When to Read
 
 - Read the **matching skill file** when a workflow is triggered
-- E.g. running `/log-to-vrl` → read `.ai/skills/log-to-vrl.md`
+- E.g. running `/log-to-vrl` → read `ai/skills/log-to-vrl.md`
 - Skills complement workflows (WHAT to do) with techniques (HOW to do it well)
 
 ## Structure
@@ -43,6 +43,6 @@ Skills define the **role/persona** the AI takes and the **decision heuristics** 
 rules/      → WAJIB (hard constraints, never violate)
 skills/     → HOW-TO (learned patterns, reusable techniques)  ← YOU ARE HERE
 memories/   → WHAT (context, facts, state info)
-.ai/reference/  → DEEP-DIVE (detailed docs, lookup when needed)
+ai/reference/  → DEEP-DIVE (detailed docs, lookup when needed)
 workflows/  → WHEN (step-by-step execution order)
 ```

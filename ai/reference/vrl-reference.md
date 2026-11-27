@@ -11,14 +11,14 @@ description: VRL Reference - Cheat Sheet, Errors (single source pointers)
 | Topic | Authoritative source |
 |-------|----------------------|
 | Active concerns + workflow steps | `../workflows/log-to-vrl.md` |
-| VRL syntax gotchas + error codes | `.ai/reference/vrl-syntax-rules.md` |
-| Parser templates (CEF/JSON/KV/CSV/Syslog 3-tier + Generic) | `.ai/reference/vrl-templates.md` |
-| 🌳 Quick decision trees (format, subtype, severity, etc.) | `.ai/reference/vrl-decision-trees.md` |
-| Performance & optimization patterns | `.ai/reference/vrl-performance.md` |
-| ECS mapping philosophy + auto-capture | `.ai/reference/ecs-mapping-philosophy.md` |
-| Smart auto-capture Pattern 1+2 | `.ai/reference/vrl-auto-capture.md` |
-| ECS standardized field reference | `.ai/reference/ECS-STANDARD.md` |
-| Index template generation rules | `.ai/reference/index-template-guide.md` |
+| VRL syntax gotchas + error codes | `ai/reference/vrl-syntax-rules.md` |
+| Parser templates (CEF/JSON/KV/CSV/Syslog 3-tier + Generic) | `ai/reference/vrl-templates.md` |
+| 🌳 Quick decision trees (format, subtype, severity, etc.) | `ai/reference/vrl-decision-trees.md` |
+| Performance & optimization patterns | `ai/reference/vrl-performance.md` |
+| ECS mapping philosophy + auto-capture | `ai/reference/ecs-mapping-philosophy.md` |
+| Smart auto-capture Pattern 1+2 | `ai/reference/vrl-auto-capture.md` |
+| ECS standardized field reference | `ai/reference/ECS-STANDARD.md` |
+| Index template generation rules | `ai/reference/index-template-guide.md` |
 | Vendor-specific field mappings | `vrl-parsers/{vendor}/FIELD-MAPPING.md` |
 
 > ⚠️ **DO NOT add new patterns/templates here**. Add them to the authoritative source above. This file is for quick reference only.
@@ -74,7 +74,7 @@ description: VRL Reference - Cheat Sheet, Errors (single source pointers)
 
 ## Production Bug Patterns — Lessons Learned
 
-> 📌 Full case studies → `.ai/reference/vrl-syntax-rules.md`
+> 📌 Full case studies → `ai/reference/vrl-syntax-rules.md`
 
 | Pattern | Symptom | Fix | Concern |
 |---------|---------|-----|---------|

@@ -38,5 +38,5 @@
 
 ## Memory Management
 
-19. **Don't duplicate reference docs** — If info exists in .ai/reference/ or workflows/, don't create a memory.
+19. **Don't duplicate reference docs** — If info exists in ai/reference/ or workflows/, don't create a memory.
 20. **Update docs, not memories** — New patterns/concerns go into reference files, not memory entries.

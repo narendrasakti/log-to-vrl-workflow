@@ -5,7 +5,7 @@ Persistent knowledge, organized by priority and purpose.
 ## Hierarchy (read order)
 
 ```
-.ai/
+ai/
 ├── rules/      → WAJIB (hard constraints, never violate) — read FIRST
 ├── skills/     → HOW-TO (learned patterns, reusable techniques) — read when workflow matches
 ├── memories/   → WHAT (context, facts, state info) — read per task
@@ -15,12 +15,12 @@ Persistent knowledge, organized by priority and purpose.
 
 ## STEP 0 — Reading Order (MANDATORY)
 
-1. **Read `.ai/rules/global.md`** — always, no exceptions
-2. **Read `rules/{task-specific}.md`** — if working on VRL → read `.ai/rules/vrl-parser.md`
+1. **Read `ai/rules/global.md`** — always, no exceptions
+2. **Read `rules/{task-specific}.md`** — if working on VRL → read `ai/rules/vrl-parser.md`
 3. **Read `skills/{workflow}.md`** — if running a workflow → read matching skill file
-4. **Read `.ai/memories/general/`** — all files, every conversation
-5. **Read `.ai/memories/specific/`** — files matching current task
-6. **Read `.ai/reference/`** — as needed during generation (ECS, templates, syntax, etc.)
+4. **Read `ai/memories/general/`** — all files, every conversation
+5. **Read `ai/memories/specific/`** — files matching current task
+6. **Read `ai/reference/`** — as needed during generation (ECS, templates, syntax, etc.)
 
 ---
 
@@ -41,7 +41,7 @@ Persistent rules & preferences, mirrored from Cascade memories into plaintext (v
 | [NEVER touch notes.txt](general/notes-txt-forbidden.md) | `user_preference` `notes` `forbidden` | notes.txt is user's private scratch pad — never read/edit/write unless asked |
 | [Git safety & multi-repo rules](general/git-safety-multi-repo.md) | `git` `safety_rule` `multi_repo` | Never auto-push; per-repo focus; `git status` before commit |
 | [Memory creation rules — avoid bloat](general/memory-creation-rules.md) | `global_rule` `memory_policy` `anti_bloat` | Don't duplicate reference docs/workflows; memories only for prefs/safety/infra |
-| [Canonical knowledge store — GLOBAL RULE](general/knowledge-stores-sync.md) | `global_rule` `knowledge_sync` `anti_drift` | `.ai/` sumber canonical; Roo hanya adapter/launcher tipis |
+| [Canonical knowledge store — GLOBAL RULE](general/knowledge-stores-sync.md) | `global_rule` `knowledge_sync` `anti_drift` | `ai/` sumber canonical; Roo hanya adapter/launcher tipis |
 
 ## Specific — read when the task matches
 

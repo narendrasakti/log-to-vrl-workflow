@@ -8,7 +8,7 @@ description: Quick decision trees — answer common parser-design questions in s
 
 ## 📑 Section Index
 
-> Navigasi hemat token (detail: `.ai/token-optimization.md` Part B). Tiap tree self-contained — grep `Tree N` lalu baca satu tree saja, jangan full-read.
+> Navigasi hemat token (detail: `ai/token-optimization.md` Part B). Tiap tree self-contained — grep `Tree N` lalu baca satu tree saja, jangan full-read.
 
 - Tree 1 — Format Selection (template mana?)
 - Tree 2 — Set `.subtype`? (gold pattern, direct copy)
@@ -526,4 +526,4 @@ Got a "protocol-ish" string from vendor?
 | 10 | New file vs update | #5, #46, #47, #71, #72, #99 |
 | 11 | HTTP/Network protocol mapping | #87 |
 
-> 📖 Full concern definitions → `/.ai/workflows/log-to-vrl.md` (search by concern number).
+> 📖 Full concern definitions → `/ai/workflows/log-to-vrl.md` (search by concern number).

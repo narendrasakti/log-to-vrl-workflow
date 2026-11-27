@@ -8,7 +8,7 @@ description: VRL syntax gotchas, abort operator rules, data fidelity rules, fiel
 
 ## 📑 Section Index
 
-> Navigasi hemat token (detail: `.ai/token-optimization.md` Part B). **Jangan baca file penuh (~46K token).** File ini concern-indexed — lompat cepat: `grep -n "concern #N"`, lalu baca ±25 baris di sekitarnya. Tanpa concern#, grep keyword heading.
+> Navigasi hemat token (detail: `ai/token-optimization.md` Part B). **Jangan baca file penuh (~46K token).** File ini concern-indexed — lompat cepat: `grep -n "concern #N"`, lalu baca ±25 baris di sekitarnya. Tanpa concern#, grep keyword heading.
 
 - 🔥 VRL Syntax Gotchas
 - Root Overwrite Anti-Pattern (`. = parse_json!(.message)`)

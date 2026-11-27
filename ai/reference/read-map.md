@@ -7,7 +7,7 @@
 > `<PRI>` or `TS HOST TAG: body` → Syslog · positional `a,b,c,d` → CSV.
 >
 > ⚠️ **Don't read whole files.** `grep` the named heading and read that chunk only
-> (detail: `.ai/token-optimization.md` Part B). Headings below are stable anchors.
+> (detail: `ai/token-optimization.md` Part B). Headings below are stable anchors.
 >
 > Use General and every matching format section. Read named headings, not unrelated sections.
 > For required references, record the decision and evidence in the workflow’s Concern Resolution Ledger.
@@ -22,14 +22,14 @@
 ## General — read for ALL formats
 
 **Files (always):**
-- `.ai/reference/kb-consistency-validation.md` — mandatory semantic consistency gate for changed knowledge, workflow, examples, and templates
-- `.ai/reference/ECS-STANDARD.md` — ECS field reference (the mapping authority; read fully)
-- `.ai/reference/ecs-mapping-philosophy.md` — ECS-vs-flat decision tree
-- `.ai/reference/vrl-templates.md` → heading **"Shared Sections (4a-9)"** — shared blocks and First-draft verification; retain headings and justify format-specific N/A blocks
-- `.ai/reference/vrl-performance.md` — perf patterns (single-pass, early-abort, accumulator)
-- `.ai/reference/index-template-guide.md` — when building the index template (Step 9)
-- `.ai/reference/date-ip-mapping-safety.md` — date/ip field safety: no raw string→date/ip, `ignore_malformed`, tz-aware parsing (#178)
-- `.ai/reference/vrl-auto-capture.md` — *optional*: smart auto-capture for logs with many vendor fields (#92–#96)
+- `ai/reference/kb-consistency-validation.md` — mandatory semantic consistency gate for changed knowledge, workflow, examples, and templates
+- `ai/reference/ECS-STANDARD.md` — ECS field reference (the mapping authority; read fully)
+- `ai/reference/ecs-mapping-philosophy.md` — ECS-vs-flat decision tree
+- `ai/reference/vrl-templates.md` → heading **"Shared Sections (4a-9)"** — shared blocks and First-draft verification; retain headings and justify format-specific N/A blocks
+- `ai/reference/vrl-performance.md` — perf patterns (single-pass, early-abort, accumulator)
+- `ai/reference/index-template-guide.md` — when building the index template (Step 9)
+- `ai/reference/date-ip-mapping-safety.md` — date/ip field safety: no raw string→date/ip, `ignore_malformed`, tz-aware parsing (#178)
+- `ai/reference/vrl-auto-capture.md` — *optional*: smart auto-capture for logs with many vendor fields (#92–#96)
 
 **Cross-cutting concerns (apply to every parser):**
 - Fidelity / no-fabrication: #87, #103, #104, #105, #128
@@ -54,8 +54,8 @@
 - Index template + ES-safety: #44, #45, #100, #140, #184 (mapping profile gate: MEASURE distinct-paths + type-conflicts on any preserved raw subtree before shipping; omit root `mappings.dynamic: false`; document object-level restrictions; map new strings to `keyword`)
 - Versioning / docs discipline (same session): #46, #47, #100, #101
 
-**Look up a concern:** `grep -n '^| 87 |' .ai/workflows/log-to-vrl.md` (1-line summary) →
-`grep -n 'concern #87' .ai/reference/vrl-syntax-rules.md` (code/pattern detail).
+**Look up a concern:** `grep -n '^| 87 |' ai/workflows/log-to-vrl.md` (1-line summary) →
+`grep -n 'concern #87' ai/reference/vrl-syntax-rules.md` (code/pattern detail).
 
 ---
 

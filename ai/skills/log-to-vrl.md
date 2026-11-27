@@ -2,7 +2,7 @@
 
 > Role definition + decision heuristics for the `/log-to-vrl` workflow.
 > Authority: [Parser Contract](../rules/vrl-parser.md#parser-contract) → workflow → references/templates → this skill. Verify raw fidelity, structural-only unwrap, guarded failures, every batch member, collision-safe cleanup and truthful network roles; heuristics cannot override the contract.
-> Code patterns → lihat `.ai/reference/vrl-templates.md` dan `.ai/reference/vrl-syntax-rules.md`.
+> Code patterns → lihat `ai/reference/vrl-templates.md` dan `ai/reference/vrl-syntax-rules.md`.
 
 ---
 
@@ -93,7 +93,7 @@ persimpangan 3 disiplin — **semua wajib dikuasai, bukan salah satu**:
 | Field purely vendor-specific (incident_id, severity_score) | → Keep vendor-original field; use flat `snake_case` only for parser-owned helpers or compatibility-safe replacement paths. |
 | Field ada di ECS tapi BUKAN semantic match | → JANGAN force. Keep flat. |
 
-**Rule**: Refer ke `.ai/reference/ecs-mapping-philosophy.md` decision tree. Kalau ragu = flat root.
+**Rule**: Refer ke `ai/reference/ecs-mapping-philosophy.md` decision tree. Kalau ragu = flat root.
 
 ### 5. Timestamp Decisions
 

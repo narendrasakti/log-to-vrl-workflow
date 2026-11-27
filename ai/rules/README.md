@@ -1,4 +1,4 @@
-# .ai/rules/
+# ai/rules/
 
 > **Hard constraints** — WAJIB dibaca di awal setiap conversation. NEVER violate.
 
@@ -24,6 +24,6 @@ Rules are non-negotiable constraints that override all other instructions. They 
 rules/      → WAJIB (hard constraints, never violate)
 skills/     → HOW-TO (learned patterns, reusable techniques)
 memories/   → WHAT (context, facts, state info)
-.ai/reference/  → DEEP-DIVE (detailed docs, lookup when needed)
+ai/reference/  → DEEP-DIVE (detailed docs, lookup when needed)
 workflows/  → WHEN (step-by-step execution order)
 ```

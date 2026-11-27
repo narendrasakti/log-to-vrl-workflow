@@ -6,7 +6,7 @@ description: Convert log samples to Vector VRL code
 
 ## 📑 Section Index
 
-> Navigasi hemat token (detail: `.ai/token-optimization.md` Part B). **Jangan baca file penuh (~865 baris / ~190KB — puluhan ribu token)** — STEP 0 wajib dibaca dulu, lalu grep heading di bawah dan baca chunk-nya.
+> Navigasi hemat token (detail: `ai/token-optimization.md` Part B). **Jangan baca file penuh (~865 baris / ~190KB — puluhan ribu token)** — STEP 0 wajib dibaca dulu, lalu grep heading di bawah dan baca chunk-nya.
 
 - STEP 0 — Read knowledge base (MANDATORY)
 - Steps (prosedur utama)
@@ -23,19 +23,19 @@ description: Convert log samples to Vector VRL code
 - Index Naming
 - Step 10: Update Docs Checklist
 
-> **Lookup concern (token-lean):** topik → baca `🗂️ Concern Index by Topic` (±30 baris) untuk dapat nomornya → ringkasan solusi: `grep -n '^| 87 |' .ai/workflows/log-to-vrl.md` (baca baris itu saja) → detail kode/pola: `grep -n 'concern #87' .ai/reference/vrl-syntax-rules.md`.
+> **Lookup concern (token-lean):** topik → baca `🗂️ Concern Index by Topic` (±30 baris) untuk dapat nomornya → ringkasan solusi: `grep -n '^| 87 |' ai/workflows/log-to-vrl.md` (baca baris itu saja) → detail kode/pola: `grep -n 'concern #87' ai/reference/vrl-syntax-rules.md`.
 
 ## STEP 0 — Read knowledge base (MANDATORY)
 
 ⚠️ Resolve and capture raw input first (Step 0.5), before long reads or library checks. Every invocation reads `input/rawlog-parsing.json` by default; an explicit source path or raw lines in the current request override that default. Then follow this reading order before parser generation:
 
-1. **`.ai/rules/global.md`** — hard constraints, never violate
-2. **`.ai/rules/vrl-parser.md`** — VRL-specific hard constraints
-3. **`.ai/skills/log-to-vrl.md`** — learned patterns & techniques for this workflow
-4. **`.ai/memories/general/`** — all files (git push policy, notes.txt, macOS shell, etc.)
-5. **`.ai/memories/specific/`** — matching task memories (VRL version-bump, etc.)
+1. **`ai/rules/global.md`** — hard constraints, never violate
+2. **`ai/rules/vrl-parser.md`** — VRL-specific hard constraints
+3. **`ai/skills/log-to-vrl.md`** — learned patterns & techniques for this workflow
+4. **`ai/memories/general/`** — all files (git push policy, notes.txt, macOS shell, etc.)
+5. **`ai/memories/specific/`** — matching task memories (VRL version-bump, etc.)
 
-Full hierarchy: [.ai/memories/INDEX.md](../memories/INDEX.md). Rules override all other layers.
+Full hierarchy: [ai/memories/INDEX.md](../memories/INDEX.md). Rules override all other layers.
 
 ## Related fast path
 
@@ -110,7 +110,7 @@ For existing parser with bad output mapping, use `repair-vrl-parser.md` first. I
                        JANGAN tanya user "what to call it" tanpa research dulu (= raw question, #103).
                        Tanya user HANYA kalau official docs sendiri pakai 2+ nama interchangeably.
 2. CHECK MAPPING     → vrl-parsers/{vendor}/FIELD-MAPPING.md (existing field decisions)
-3. READ REFERENCES   → 🧭 Open .ai/reference/read-map.md → classify the input as JSON/CEF/KV/
+3. READ REFERENCES   → 🧭 Open ai/reference/read-map.md → classify the input as JSON/CEF/KV/
                        Syslog/CSV or hybrid BEFORE generation. Load **General** + every matching
                        format section (hybrid = every listed section), then read each named heading.
                        ⚠️ CONCERN RESOLUTION LEDGER — before Step 5, publish a compact table:
@@ -129,7 +129,7 @@ For existing parser with bad output mapping, use `repair-vrl-parser.md` first. I
                        pending rows with parser/template/test evidence or a justified N/A; report any
                        blocker explicitly. Completion is blocked by unresolved/blank rows.
                        Do not load unrelated format sections.
-                       ⚠️ Run `.ai/reference/kb-consistency-validation.md` (Step 7.6) when any knowledge,
+                       ⚠️ Run `ai/reference/kb-consistency-validation.md` (Step 7.6) when any knowledge,
                        workflow, example, or template is changed. Proven defects: patch directly.
                        Ambiguous/high-impact policy: research, recommend, then ask the user.
                        ⚠️ Don't read whole reference files — grep the named heading, read that chunk.
@@ -515,12 +515,12 @@ Jika `./test-vrl.sh` **FAIL**, AI WAJIB loop sampai berhasil:
 #### ⚠️ Escalation: Error yang sama muncul 3x berturut-turut?
 
 1. **STOP** — jangan coba fix yang sama lagi
-2. **Re-read** `.ai/reference/vrl-syntax-rules.md` + cek [vector.dev docs](https://vector.dev/docs/reference/vrl/functions/)
+2. **Re-read** `ai/reference/vrl-syntax-rules.md` + cek [vector.dev docs](https://vector.dev/docs/reference/vrl/functions/)
 3. **Ganti strategi** — coba cara lain (e.g. regex → split, parse_key_value → manual parse)
 
 ### Step 7.6: Knowledge Consistency Gate (MANDATORY after KB changes)
 
-Run `.ai/reference/kb-consistency-validation.md` after changing any rule, workflow, reference, template, skill, or memory. Compare semantics and executable outcomes, not only matching phrases. Fix proven defects at the canonical source and propagate the correction. For unresolved high-impact or equally authoritative choices, research first, present options plus recommendation, then ask the user. Continue only after targeted residual searches show no stale opposite behavior.
+Run `ai/reference/kb-consistency-validation.md` after changing any rule, workflow, reference, template, skill, or memory. Compare semantics and executable outcomes, not only matching phrases. Fix proven defects at the canonical source and propagate the correction. For unresolved high-impact or equally authoritative choices, research first, present options plus recommendation, then ask the user. Continue only after targeted residual searches show no stale opposite behavior.
 
 ### ⚡ Step 8: Performance Check + Optimize Loop
 
@@ -726,7 +726,7 @@ Jangan bagi batch wall time dengan jumlah event lalu klaim PASS. Tanpa transform
 | 96 | **Timestamp fallback loop** | Ganti 2-3 separate timestamp parsing blocks (same pattern, different field/format) dengan nested loop: outer = `[field, target]` pairs, inner = format strings. Pattern: `for_each(_ts_fields) -> \|_, tf\| { for_each(_ts_fmts) -> \|_, fmt\| { ... } }`. First successful parse wins (guard with `_ts_parsed == null`). ⚠️ Tetap apply concern #67 (Z→+0000) di format strings kalau ada ISO 8601. |
 | 97 | **Dead `null` no-op cleanup after refactoring** ⭐ POST-REFACTOR | Kalau refactoring menghapus field assignments dari if/else blocks (e.g. #87 remove event.outcome), VRL `null` literal sering dipakai sebagai placeholder no-op supaya block structure valid. Ini **DEAD CODE** yang harus di-cleanup setelah refactor selesai. Pattern: (1) `if cond { null }` → hapus seluruh if block. (2) `if cond { .field = "x" } else { null }` → hapus else branch. (3) Standalone `null` di akhir block → hapus. **WAJIB** grep `^\s*null$` di semua file setelah bulk refactor. Discovered: 95 orphan nulls across 12 parsers dari #87 refactor. |
 | 98 | **Office hours inline ternary NOT type-safe** | Anti-pattern: `_ts_oh = if exists(.timestamp) { .timestamp } else { ."@timestamp" }`. Kalau `.timestamp` `null` atau string mentah, `format_timestamp!(_ts_oh, ...)` akan **abort**. Safe pattern (2-line): `_ts_oh = ."@timestamp"` lalu `if exists(.timestamp) && is_timestamp(.timestamp) { _ts_oh = .timestamp }`. **`!= null` saja TIDAK cukup** — string mentah dari JSON parser lolos & crash `"got string"` (kejadian bitdefender modules snapshot, 2026-06-20). Extends concern #74. **WAJIB** pakai 2-line `is_timestamp()` pattern di semua parser. |
-| 99 | **File consolidation: satu production file per format** | JANGAN keep pilot/.ai/reference/versioned files alongside production (e.g. `parser-smart.vrl` + `parser-v3.vrl` + `parser.vrl`). Keep ONLY file paling optimized, rename ke nama standard (`{vendor}-{format}.vrl`). Different FORMATS (CEF vs CSV) tetap separate files (#72). Same format, different versions → keep only latest. Contoh: PA `paloalto-cef-smart.vrl` + `paloalto-cef-v3.vrl` + `paloalto-cef.vrl` → consolidated ke `paloalto-cef.vrl` (v3.0). |
+| 99 | **File consolidation: satu production file per format** | JANGAN keep pilot/ai/reference/versioned files alongside production (e.g. `parser-smart.vrl` + `parser-v3.vrl` + `parser.vrl`). Keep ONLY file paling optimized, rename ke nama standard (`{vendor}-{format}.vrl`). Different FORMATS (CEF vs CSV) tetap separate files (#72). Same format, different versions → keep only latest. Contoh: PA `paloalto-cef-smart.vrl` + `paloalto-cef-v3.vrl` + `paloalto-cef.vrl` → consolidated ke `paloalto-cef.vrl` (v3.0). |
 | 100 | **Index template WAJIB diupdate bareng parser** ⭐ MANDATORY | Kalau menambahkan field baru ke SEMUA parsers (e.g. `office_hours_status`, `event.severity_class`), WAJIB update semua index templates di SESSION YANG SAMA. Kalau lupa, field ke-map oleh dynamic template sebagai generic `text+keyword` instead of intended type (e.g. `keyword` for `office_hours_status`). **Checklist**: (1) Add field to parser, (2) Add field to index template, (3) Add entry to changelog. |
 | 101 | **Changelog discipline: same session as code** | Changelogs WAJIB diupdate di session yang sama dengan code changes. Deferring creates documentation debt. Each version bump perlu: (1) date, (2) summary line, (3) bullet list of changes with concern references, (4) vendor-specific notes (e.g. consolidation, new patterns). Missing changelog = incomplete delivery. |
 | 102 | **Syslog Pre-Generation Structural Assessment** ⭐ SYSLOG-ONLY | **Syslog beda dari CEF/JSON/KV** — body free-form atau structured varies per vendor. Sebelum generate, WAJIB assess struktur: (A) **Header format**: RFC 3164 BSD (`<PRI>Mon DD HH:MM:SS`) vs RFC 5424 (`<PRI>1 ts host app pid msgid`) vs ISO 8601 wrapper (`YYYY-MM-DDTHH:MM:SS+TZ ip host tag:`) vs custom. (B) **Body structure tier**: **Tier 1** — structured KV (`[k:v]`, `k=v`, JSON inline, CEF inline) → pakai `parse_key_value`/split-by-pattern/`parse_json`/`parse_cef`. **Tier 2** — free-form per event type (IronPort, sshd, named) → regex chain dengan `!exists(.rule.name)` guard, first match wins. ⚠️ Per concern #105, label untuk `rule.name` WAJIB raw verb dari log content (e.g. `"close"` dari `"ICID 123 close"`), **BUKAN** English title-case interpretation (`"ICID Close"`). **Tier 3** — completely unstructured/unknown → header only + `body_raw` + best-effort IP/keyword extraction + `.parse_partial = "true"`. (C) **Multi-format check**: kalau satu vendor kirim multiple format dalam satu file → Section 2 dispatcher (concern #71/#72). **Anti-pattern**: pakai Tier 2 (regex chain) untuk body yang actually Tier 1 (structured) → ga maintainable, butuh regex per event type yang seharusnya satu KV parse. Detail → **[vrl-syntax-rules.md](../reference/vrl-syntax-rules.md)** section "Syslog Pre-Generation Assessment" + **[vrl-templates.md](../reference/vrl-templates.md)** Syslog 3-Tier templates |
@@ -842,8 +842,8 @@ Jangan bagi batch wall time dengan jumlah event lalu klaim PASS. Tanpa transform
 | [index-template-guide.md](../reference/index-template-guide.md) | Index template + auto-detect date/IP/int |
 | [Vector.dev Docs](https://vector.dev/docs/reference/vrl/functions/) | Official VRL docs |
 
-> 💸 **"Check existing parsers first" ≠ baca parser lain utuh.** Token-lean (detail: `.ai/token-optimization.md` Part B6):
-> - **Model struktur** → `.ai/reference/vrl-templates.md` (boilerplate resmi), **BUKAN** `.vrl` vendor lain (sentinelone-json.vrl ~1030 baris/13.7K token; satu folder vendor + SAMPLES + FIELD-MAPPING ≈ 32K token).
+> 💸 **"Check existing parsers first" ≠ baca parser lain utuh.** Token-lean (detail: `ai/token-optimization.md` Part B6):
+> - **Model struktur** → `ai/reference/vrl-templates.md` (boilerplate resmi), **BUKAN** `.vrl` vendor lain (sentinelone-json.vrl ~1030 baris/13.7K token; satu folder vendor + SAMPLES + FIELD-MAPPING ≈ 32K token).
 > - **Cari pola spesifik** (mis. build `related.*` via loop, flatten nested) → `grep -rn "for_each" vrl-parsers/*/*.vrl` → baca **±15 baris** sekitar 1 match, jangan baca file/parser utuh, jangan baca beberapa vendor.
 > - **Library check (UPDATE vs CREATE)** → `ls vrl-parsers/{vendor}/` + grep, bukan full read.
 > - **JANGAN** baca `SAMPLES.md`/`FIELD-MAPPING.md` vendor lain sebagai "model" — itu untuk vendor-nya sendiri.
@@ -999,7 +999,7 @@ After creating/modifying a parser:
 - [ ] Update `vrl-parsers/{vendor}/FIELD-MAPPING.md` with new field mappings
 - [ ] Scaffold parity gate: before vendor logic and again before test, verify exact header plus headings `1`, `2`, `3`, `4`, `4a`, `4b`, `4c`, `5`, `6`, `7`, `8`, `9` in order. Check index routing, raw retention, severity handling, compact, defaults/IP validation, format-appropriate boolean handling, host/file cleanup, `@timestamp` plus type-guarded timestamp override, office-hours type guard. Every inapplicable operation retains its heading with explicit `# N/A: <source-schema reason>`; template cross-reference alone fails. Run: `grep -En '^\s*# --- (1|2|3|4|4a|4b|4c|5|6|7|8|9)[ .:-]' vrl-parsers/{vendor}/{parser}.vrl` and `grep -En '^\s*\.parser_name = ' vrl-parsers/{vendor}/{parser}.vrl` (one assignment per hard-failure branch).
 - [ ] Severity gate: each source text-severity fixture emits canonical `event.severity_class`; both index templates map it as `keyword`. Events without source severity omit it.
-- [ ] If parser emits `event.severity_class`, add/run final canonical normalizer from `.ai/reference/vrl-syntax-rules.md` concern #54/#91 (`Informational`, `Very High`, etc.)
+- [ ] If parser emits `event.severity_class`, add/run final canonical normalizer from `ai/reference/vrl-syntax-rules.md` concern #54/#91 (`Informational`, `Very High`, etc.)
 - [ ] Update `vrl-parsers/{vendor}/SAMPLES.md` with **EVERY FULL verbatim** supplied or parser-change sample — concern #69 (jangan truncate; test fixture is not a substitute!)
 - [ ] Update `vrl-parsers/INDEX.md` if new parser file created
-- [ ] Update `.ai/reference/ECS-STANDARD.md` if new vendor added
+- [ ] Update `ai/reference/ECS-STANDARD.md` if new vendor added

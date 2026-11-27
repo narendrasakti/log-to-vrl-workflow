@@ -101,7 +101,7 @@ Canonical output labels:
 - Generic risk family: `Low`, `Medium`, `High`, `Very High`, `Verbose`
 - CVSS-only zero score: `None`
 
-Required parser hygiene: when a source text severity exists, assign `event.severity_class` and run the final normalizer from [`.ai/reference/vrl-syntax-rules.md`](vrl-syntax-rules.md:1633). It fixes aliases/casing only (`info`/`Information` → `Informational`, `Very-High`/`very high` → `Very High`); unknown labels stay unchanged. No source severity means no assignment.
+Required parser hygiene: when a source text severity exists, assign `event.severity_class` and run the final normalizer from [`ai/reference/vrl-syntax-rules.md`](vrl-syntax-rules.md:1633). It fixes aliases/casing only (`info`/`Information` → `Informational`, `Very-High`/`very high` → `Very High`); unknown labels stay unchanged. No source severity means no assignment.
 
 ---
 

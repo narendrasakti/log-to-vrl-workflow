@@ -8,7 +8,7 @@ description: ECS field mapping philosophy and auto-capture patterns
 
 ## 📑 Section Index
 
-> Navigasi hemat token (detail: `.ai/token-optimization.md` Part B). **Jangan baca file penuh (~8K token)** — grep keyword/concern di bawah, baca chunk-nya.
+> Navigasi hemat token (detail: `ai/token-optimization.md` Part B). **Jangan baca file penuh (~8K token)** — grep keyword/concern di bawah, baca chunk-nya.
 
 - Filosofi: Analisa Log → Map ECS → Auto-Capture
 - Kapan map ke ECS vs keep vendor namespace

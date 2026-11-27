@@ -6,7 +6,7 @@
 
 ## Rule
 
-Canonical policy lives in `.ai/workflows/log-to-vrl.md` concerns #2, #44, #66, #125, #155, #157.
+Canonical policy lives in `ai/workflows/log-to-vrl.md` concerns #2, #44, #66, #125, #155, #157.
 
 - Preserve full syslog header + body once in `.event.original`; delete `.message` after capture.
 - Default route: `{vendor}`. Optional typed/module routes must be finite; large catalogs use bounded groups.
@@ -16,8 +16,8 @@ Canonical policy lives in `.ai/workflows/log-to-vrl.md` concerns #2, #44, #66, #
 
 ## Fork point
 
-Copy **`.ai/reference/_TEMPLATE-syslog.vrl`** → edit 2 boxed `EDIT HERE` zones: ① header regex, ② vendor identity + index name. Everything else is generic boilerplate.
+Copy **`ai/reference/_TEMPLATE-syslog.vrl`** → edit 2 boxed `EDIT HERE` zones: ① header regex, ② vendor identity + index name. Everything else is generic boilerplate.
 
-- Template file: `.ai/reference/_TEMPLATE-syslog.vrl`
+- Template file: `ai/reference/_TEMPLATE-syslog.vrl`
 - Reference implementation: `vrl-parsers/cisco-ftd/cisco-ftd-syslog.vrl` (v1.6)
-- Full technical detail: `.ai/reference/vrl-templates.md` § "Primary-Only Syslog Template"
+- Full technical detail: `ai/reference/vrl-templates.md` § "Primary-Only Syslog Template"

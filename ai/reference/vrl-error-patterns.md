@@ -496,7 +496,7 @@ vector --version  # Check your Vector version
 ---
 
 **Related References**:
-- **Full syntax guide**: [`.ai/reference/vrl-syntax-rules.md`](vrl-syntax-rules.md)
-- **Decision trees**: [`.ai/reference/vrl-decision-trees.md`](vrl-decision-trees.md)
-- **ECS compliance**: [`.ai/reference/ecs-quick-reference.md`](ecs-quick-reference.md)
-- **Parser templates**: [`.ai/reference/vrl-templates.md`](vrl-templates.md)
+- **Full syntax guide**: [`ai/reference/vrl-syntax-rules.md`](vrl-syntax-rules.md)
+- **Decision trees**: [`ai/reference/vrl-decision-trees.md`](vrl-decision-trees.md)
+- **ECS compliance**: [`ai/reference/ecs-quick-reference.md`](ecs-quick-reference.md)
+- **Parser templates**: [`ai/reference/vrl-templates.md`](vrl-templates.md)

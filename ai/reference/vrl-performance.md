@@ -4,7 +4,7 @@
 
 ## 📑 Section Index
 
-> Navigasi hemat token (detail: `.ai/token-optimization.md` Part B). **Jangan baca file penuh (~10K token)** — concern-indexed, grep `concern #N` atau `#N`, baca chunk-nya.
+> Navigasi hemat token (detail: `ai/token-optimization.md` Part B). **Jangan baca file penuh (~10K token)** — concern-indexed, grep `concern #N` atau `#N`, baca chunk-nya.
 
 - New Parser Logic Guide — Allowed vs Conditional vs Forbidden
 - #81 — Cache `string!()` coercion

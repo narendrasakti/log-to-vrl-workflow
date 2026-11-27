@@ -186,9 +186,9 @@ IF header fails completely:
 
 ## 🔗 Cross-References
 
-- **Full guidelines**: [`.ai/reference/vrl-syntax-rules.md`](vrl-syntax-rules.md)
-- **ECS standards**: [`.ai/reference/ECS-STANDARD.md`](ECS-STANDARD.md)
-- **Workflow process**: [`.ai/workflows/log-to-vrl.md`](../workflows/log-to-vrl.md)
-- **Mapping philosophy**: [`.ai/reference/ecs-mapping-philosophy.md`](ecs-mapping-philosophy.md)
+- **Full guidelines**: [`ai/reference/vrl-syntax-rules.md`](vrl-syntax-rules.md)
+- **ECS standards**: [`ai/reference/ECS-STANDARD.md`](ECS-STANDARD.md)
+- **Workflow process**: [`ai/workflows/log-to-vrl.md`](../workflows/log-to-vrl.md)
+- **Mapping philosophy**: [`ai/reference/ecs-mapping-philosophy.md`](ecs-mapping-philosophy.md)
 
 **Key Concerns**: #87 (data fidelity), #88 (IP analysis), #105 (rule.name purity), #128 (field separation), #126 (verification)

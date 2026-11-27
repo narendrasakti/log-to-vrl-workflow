@@ -4,7 +4,7 @@
 
 ## 📑 Section Index
 
-> Navigasi hemat token (detail: `.ai/token-optimization.md` Part B). **Jangan baca file penuh (~12K token)** — grep nama template di bawah, baca satu template saja.
+> Navigasi hemat token (detail: `ai/token-optimization.md` Part B). **Jangan baca file penuh (~12K token)** — grep nama template di bawah, baca satu template saja.
 
 - CEF Template
 - JSON Template
@@ -634,7 +634,7 @@ if _parse_ok {
 
 > ⭐ **DEFAULT untuk syslog.** Map ECS hanya ke primary fields. Preserve full header + body once in `.event.original`; delete `.message` after capture. Add extraction only for fields needed for aggregation/filtering/visualization.
 >
-> 📄 **File acuan: [`.ai/reference/_TEMPLATE-syslog.vrl`](_TEMPLATE-syslog.vrl)** — copy → ganti 2 zona `EDIT HERE` (① header regex, ② vendor identity + index). Reference implementation: [`vrl-parsers/cisco-ftd/cisco-ftd-syslog.vrl`](../../vrl-parsers/cisco-ftd/cisco-ftd-syslog.vrl) (v1.6).
+> 📄 **File acuan: [`ai/reference/_TEMPLATE-syslog.vrl`](_TEMPLATE-syslog.vrl)** — copy → ganti 2 zona `EDIT HERE` (① header regex, ② vendor identity + index). Reference implementation: [`vrl-parsers/cisco-ftd/cisco-ftd-syslog.vrl`](../../vrl-parsers/cisco-ftd/cisco-ftd-syslog.vrl) (v1.6).
 
 ### Prinsip
 

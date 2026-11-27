@@ -16,23 +16,23 @@ Instead of reading everything upfront, use a **progressive disclosure** approach
 ### Current (Expensive) Pattern
 ```markdown
 Step 0: Read ALL knowledge
-1. .ai/rules/global.md (16 constraints)
-2. .ai/rules/vrl-parser.md (15 constraints)  
-3. .ai/skills/log-to-vrl.md (100+ lines)
-4. .ai/memories/general/* (5 files)
-5. .ai/memories/specific/* (if match)
+1. ai/rules/global.md (16 constraints)
+2. ai/rules/vrl-parser.md (15 constraints)  
+3. ai/skills/log-to-vrl.md (100+ lines)
+4. ai/memories/general/* (5 files)
+5. ai/memories/specific/* (if match)
 → ~8-10% token limit just for setup
 ```
 
 ### Optimized Pattern
 ```markdown
 Step 0: Essential rules only
-1. .ai/rules/global.md ← ALWAYS (hard constraints)
+1. ai/rules/global.md ← ALWAYS (hard constraints)
 2. rules/{task}.md ← IF task-specific rules exist
 
 During workflow:
 - Need decision? → skills/{workflow}.md (read relevant section)
-- Need code pattern? → .ai/reference/{file}.md (grep + chunk)
+- Need code pattern? → ai/reference/{file}.md (grep + chunk)
 - Need context? → memories/{file}.md (pointers only)
 → ~2-3% token limit for setup
 ```
@@ -56,17 +56,17 @@ read_file("workflows/generate-cve-rules.md", offset=95, limit=20)
 ```bash
 # EXPENSIVE: 5 parallel reads = 5x tokens
 parallel:
-  - read_file(.ai/rules/global.md)
-  - read_file(.ai/rules/vrl-parser.md)
-  - read_file(.ai/skills/log-to-vrl.md)
-  - read_file(.ai/memories/general/communication-style.md)
-  - read_file(.ai/memories/general/git-safety.md)
+  - read_file(ai/rules/global.md)
+  - read_file(ai/rules/vrl-parser.md)
+  - read_file(ai/skills/log-to-vrl.md)
+  - read_file(ai/memories/general/communication-style.md)
+  - read_file(ai/memories/general/git-safety.md)
 
 # CHEAP: Sequential reads when dependencies exist
 sequential:
-  - read_file(.ai/rules/global.md)
-  - if VRL task: read_file(.ai/rules/vrl-parser.md)
-  - if decision needed: grep("Field vs Match", .ai/skills/log-to-vrl.md)
+  - read_file(ai/rules/global.md)
+  - if VRL task: read_file(ai/rules/vrl-parser.md)
+  - if decision needed: grep("Field vs Match", ai/skills/log-to-vrl.md)
 ```
 
 ### Strategy 3: Grep First, Read Second
@@ -98,7 +98,7 @@ Instead of duplicating content, use pointers:
 
 ## CHEAP: Pointer pattern
 ### Git Safety
-> See `.ai/rules/global.md` § Safety (#6-9)
+> See `ai/rules/global.md` § Safety (#6-9)
 ```
 
 ### Technique 2: Decision Tables
@@ -122,7 +122,7 @@ When you encounter a nested array, you need to consider whether the array contai
 Read entire skills file every time.
 
 ## CHEAP: Indexed sections
-### .ai/skills/log-to-vrl.md
+### ai/skills/log-to-vrl.md
 - Role (lines 8-21)
 - Decision Heuristics (lines 25-89)
   - Envelope vs Direct (lines 27-35)
@@ -141,12 +141,12 @@ Read entire skills file every time.
 ```markdown
 ## Step 0: Read Knowledge Base (Optimized)
 
-1. **.ai/rules/global.md** ← ALWAYS (hard constraints)
+1. **ai/rules/global.md** ← ALWAYS (hard constraints)
 2. **rules/{task-specific}.md** ← IF exists (e.g. vrl-parser.md)
 
 > Additional knowledge read on-demand:
 > - Decision heuristics → skills/{workflow}.md
-> - Code patterns → .ai/reference/{file}.md (search first)
+> - Code patterns → ai/reference/{file}.md (search first)
 > - Context → memories/{file}.md (pointers only)
 ```
 
@@ -155,10 +155,10 @@ Read entire skills file every time.
 ## During Implementation
 
 ### Need to decide field mapping?
-→ grep("ECS mapping", ".ai/reference/ecs-mapping-philosophy.md")
+→ grep("ECS mapping", "ai/reference/ecs-mapping-philosophy.md")
 
 ### Need code pattern?
-→ grep("flatten array", ".ai/reference/vrl-templates.md")
+→ grep("flatten array", "ai/reference/vrl-templates.md")
 → Read 20 lines around match
 
 ### Need rule interpretation?
@@ -201,7 +201,7 @@ vs
 
 ### Current Memory Usage
 ```
-.ai/memories/general/
+ai/memories/general/
 ├── communication-style.md (18 lines) → Now pointer to rules/
 ├── macos-command-compat.md (12 lines) → Now pointer to rules/
 ├── notes-txt-forbidden.md (6 lines) → Now pointer to rules/
@@ -211,7 +211,7 @@ vs
 
 ### Optimized Memory Usage
 ```
-.ai/memories/general/
+ai/memories/general/
 ├── communication-style.md (4 lines) ← Pointer only
 ├── macos-command-compat.md (4 lines) ← Pointer only  
 ├── notes-txt-forbidden.md (4 lines) ← Pointer only
@@ -227,10 +227,10 @@ vs
 
 ```
 Need information?
-├─ Is it a hard rule? → .ai/rules/global.md
+├─ Is it a hard rule? → ai/rules/global.md
 ├─ Is it task-specific rule? → rules/{task}.md
 ├─ Need to decide HOW/WHEN? → skills/{workflow}.md (search section)
-├─ Need code pattern? → .ai/reference/{file}.md (grep first)
+├─ Need code pattern? → ai/reference/{file}.md (grep first)
 └─ Need infra fact? → memories/{file}.md (pointers)
 ```
 
@@ -248,7 +248,7 @@ When creating new content:
 
 When running workflows:
 
-- [ ] Start with .ai/rules/global.md only
+- [ ] Start with ai/rules/global.md only
 - [ ] Read skills/memories on-demand
 - [ ] Use grep to locate relevant sections
 - [ ] Use offset+limit for targeted reads
@@ -283,13 +283,13 @@ The real sinks are **the workflow procedure files** and **reference deep-dives**
 
 | Rank | File | Size | ~Tokens | % of 200K |
 |------|------|------|---------|-----------|
-| 1 | `.ai/reference/vrl-syntax-rules.md` | 186 KB | ~46.6K | ~23% |
-| 2 | `.ai/workflows/log-to-vrl.md` | 162 KB | ~40.6K | ~20% |
-| 3 | `.ai/workflows/generate-cve-rules.md` | 105 KB | ~26.3K | ~13% |
-| 4 | `.ai/reference/vrl-templates.md` | 49 KB | ~12.2K | ~6% |
-| 5 | `.ai/reference/vrl-performance.md` | 39 KB | ~9.8K | ~5% |
-| 6 | `.ai/reference/ecs-mapping-philosophy.md` | 32 KB | ~8.0K | ~4% |
-| 7 | `.ai/reference/vrl-decision-trees.md` | 22 KB | ~5.4K | ~3% |
+| 1 | `ai/reference/vrl-syntax-rules.md` | 186 KB | ~46.6K | ~23% |
+| 2 | `ai/workflows/log-to-vrl.md` | 162 KB | ~40.6K | ~20% |
+| 3 | `ai/workflows/generate-cve-rules.md` | 105 KB | ~26.3K | ~13% |
+| 4 | `ai/reference/vrl-templates.md` | 49 KB | ~12.2K | ~6% |
+| 5 | `ai/reference/vrl-performance.md` | 39 KB | ~9.8K | ~5% |
+| 6 | `ai/reference/ecs-mapping-philosophy.md` | 32 KB | ~8.0K | ~4% |
+| 7 | `ai/reference/vrl-decision-trees.md` | 22 KB | ~5.4K | ~3% |
 
 > **Takeaway**: reading *one* workflow + *one* reference in full ≈ 40-60% of context
 > before any work starts. These four files are where the search→chunk discipline pays off.
@@ -310,7 +310,7 @@ The real sinks are **the workflow procedure files** and **reference deep-dives**
 | **skills/** | log-to-vrl (1.2K), generate-cve-rules (1.6K) | ~1.6K | **Read matching file in full** when its workflow triggers. One file only. |
 | **memories/** | general/* (~0.8K total) + specific/* (~0.2K each) | ~1K | **Read all `general/` in full** (tiny). `specific/` only on task match. |
 | **workflows/** | 8.2K–40.6K each | up to ~41K | **Read Step 0 + the step you're on.** Use B3 section index — never full-read log-to-vrl or generate-cve-rules. |
-| **.ai/reference/** | 1.8K–46.6K each | up to ~46.6K | **Never full-read.** grep concern/section → offset+limit chunk (B3/B4). |
+| **ai/reference/** | 1.8K–46.6K each | up to ~46.6K | **Never full-read.** grep concern/section → offset+limit chunk (B3/B4). |
 
 ### Startup budget: before vs after
 
@@ -332,19 +332,19 @@ same concerns — just fetched precisely instead of bulk-loaded).
 
 ## B2. The `concern #N` Lookup Pattern (most important for this repo)
 
-`.ai/reference/vrl-syntax-rules.md` (the #1 sink) and the workflows are **indexed by
+`ai/reference/vrl-syntax-rules.md` (the #1 sink) and the workflows are **indexed by
 `concern #N`**, not just by heading. When a workflow step or skill says *"see concern
 #129"*, do **not** read the file — jump straight to it:
 
 ```bash
 # Find the concern, then read ~25 lines around it
-grep -n "concern #129" .ai/reference/vrl-syntax-rules.md      # → e.g. line 230
-read_file(".ai/reference/vrl-syntax-rules.md", offset=225, limit=30)
+grep -n "concern #129" ai/reference/vrl-syntax-rules.md      # → e.g. line 230
+read_file("ai/reference/vrl-syntax-rules.md", offset=225, limit=30)
 ```
 
 ```bash
 # Don't know which file holds it? Search the canonical knowledge store once:
-grep -rn "concern #167" .ai/
+grep -rn "concern #167" ai/
 ```
 
 > Cost: ~0.2K tokens per concern vs ~46.6K to read the file. This single pattern is
@@ -353,14 +353,14 @@ grep -rn "concern #167" .ai/
 ### Two tiers of concern info — don't confuse them
 
 `log-to-vrl.md` carries **lots of concern references too**, but it does *not* duplicate the
-prose. It's a compact, self-indexed catalog; the full code/prose lives in `.ai/reference/`.
+prose. It's a compact, self-indexed catalog; the full code/prose lives in `ai/reference/`.
 So concern lookup is **two-tier**:
 
 | Need | Where | How (token-lean) |
 |------|-------|------------------|
 | Which concerns relate to my topic? | workflow `🗂️ Concern Index by Topic` (~L322) | read that one ~30-line table |
-| One-line summary + solution of concern #N | workflow `Active concerns table` (L365+) | `grep -n '^\| 87 \|' .ai/workflows/log-to-vrl.md` → read that row only |
-| Full code pattern / gotcha / examples | `.ai/reference/vrl-syntax-rules.md` | `grep -n "concern #87" .ai/reference/vrl-syntax-rules.md` → chunk |
+| One-line summary + solution of concern #N | workflow `Active concerns table` (L365+) | `grep -n '^\| 87 \|' ai/workflows/log-to-vrl.md` → read that row only |
+| Full code pattern / gotcha / examples | `ai/reference/vrl-syntax-rules.md` | `grep -n "concern #87" ai/reference/vrl-syntax-rules.md` → chunk |
 
 > So: **topic → workflow topic-index → concern number → grep the row** (summary) **or grep
 > reference** (full detail). Never read the 228-line IMPORTANT CONCERNS block whole, and
@@ -385,7 +385,7 @@ truth (grep heading/`concern #N`); the line numbers below are a fast path. If a 
 edited, re-grep headers (`grep -nE '^#{1,2} ' file`) to refresh — treat numbers as a hint,
 not gospel.
 
-### `.ai/workflows/log-to-vrl.md` (~701 lines — read by section, never whole)
+### `ai/workflows/log-to-vrl.md` (~701 lines — read by section, never whole)
 | Section | Line |
 |---------|------|
 | 📑 Section Index | 7 |
@@ -405,10 +405,10 @@ not gospel.
 | Index Naming | 675 |
 | Step 10: Update Docs Checklist | Search heading; line numbers drift |
 
-### `.ai/workflows/generate-cve-rules.md` (~2053 lines — read by section, never whole)
+### `ai/workflows/generate-cve-rules.md` (~2053 lines — read by section, never whole)
 
 > No `concern #N` here — the accumulated-knowledge analog is **LL-N (Lesson Learned)**.
-> Full catalog on demand: `grep -nE '^### LL-' .ai/workflows/generate-cve-rules.md`
+> Full catalog on demand: `grep -nE '^### LL-' ai/workflows/generate-cve-rules.md`
 > (32 lessons), then read the one row you need (`grep -n '^### LL-22' …`).
 
 | Section | Line |
@@ -432,7 +432,7 @@ not gospel.
 | Lesson Learned (Real Bugs) | 1288 |
 | ↳ LL-1 … LL-32 (`grep '^### LL-'`) | 1293+ |
 
-### `.ai/reference/vrl-syntax-rules.md` (~4383 lines — grep concern# first; in-file index at top)
+### `ai/reference/vrl-syntax-rules.md` (~4383 lines — grep concern# first; in-file index at top)
 | Section | Line |
 |---------|------|
 | 📑 Section Index | 9 |
@@ -454,7 +454,7 @@ not gospel.
 | KV Parsing Safety (#142/#143) | 4254–4309 |
 | *(60+ concern sections — see in-file 📑 index or `grep -nE '^## ' file`)* | — |
 
-### `.ai/reference/ecs-mapping-philosophy.md` (~773 lines — in-file index at top)
+### `ai/reference/ecs-mapping-philosophy.md` (~773 lines — in-file index at top)
 | Section | Line |
 |---------|------|
 | 📑 Section Index | 9 |
@@ -473,7 +473,7 @@ not gospel.
 | rule.name + event.action logic | 567 |
 | Index Names Deterministic | 753 |
 
-### `.ai/reference/vrl-decision-trees.md` (~530 lines — each tree is self-contained)
+### `ai/reference/vrl-decision-trees.md` (~530 lines — each tree is self-contained)
 | Tree | Line |
 |------|------|
 | 📑 Section Index | 9 |
@@ -490,7 +490,7 @@ not gospel.
 | 11 HTTP/protocol mapping | 452 |
 | Cross-Reference Index | 514 |
 
-### `.ai/reference/vrl-templates.md` (~1214 lines — grep template name; in-file index at top)
+### `ai/reference/vrl-templates.md` (~1214 lines — grep template name; in-file index at top)
 | Template | Line |
 |----------|------|
 | 📑 Section Index | 5 |
@@ -502,7 +502,7 @@ not gospel.
 | Generic Syslog (Legacy) | 954 |
 | Shared Sections (4b-9) | 1095 |
 
-### `.ai/reference/vrl-performance.md` (~1050 lines — perf concerns #81–#118, #142)
+### `ai/reference/vrl-performance.md` (~1050 lines — perf concerns #81–#118, #142)
 | Section | Line |
 |---------|------|
 | 📑 Section Index | 5 |
@@ -528,9 +528,9 @@ not gospel.
 
 ```
 1. Trigger /workflow → read its Step 0 only (offset 0, limit ~40)
-2. Read .ai/rules/global.md + rules/{task}.md (full, ~0.9K)
+2. Read ai/rules/global.md + rules/{task}.md (full, ~0.9K)
 3. Read skills/{workflow}.md (full, ~1.5K)
-4. Read .ai/memories/general/* (full, ~0.8K) + specific/* on match
+4. Read ai/memories/general/* (full, ~0.8K) + specific/* on match
 5. Walk the workflow step-by-step:
      - read CURRENT step's section (B3 line index), not the whole file
      - hit a "concern #N"? → grep + chunk (B2), don't open reference whole
@@ -559,7 +559,7 @@ practice, more than any single doc.
 
 | Goal | ❌ Expensive | ✅ Token-lean |
 |------|-------------|--------------|
-| Structural model / boilerplate | read a full existing `.vrl` | `.ai/reference/vrl-templates.md` (already the model; B3) |
+| Structural model / boilerplate | read a full existing `.vrl` | `ai/reference/vrl-templates.md` (already the model; B3) |
 | A specific pattern (related[] loop, nested flatten, dispatcher) | read whole parser(s) | `grep -rn "for_each" vrl-parsers/*/*.vrl` → read **±15 lines** around ONE match |
 | Library check: UPDATE vs CREATE (concern #72) | read parser bodies | `ls vrl-parsers/{vendor}/` + `grep -l "parse_json" vrl-parsers/{vendor}/*.vrl` |
 | Field decisions for **this** vendor | read other vendors' FIELD-MAPPING | read only `vrl-parsers/{vendor}/FIELD-MAPPING.md` (its own) |

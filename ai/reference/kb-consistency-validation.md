@@ -6,11 +6,11 @@ Use this gate whenever a workflow, rule, reference, template, or memory is added
 
 Resolve conflicts using this order:
 
-1. `.ai/rules/` — hard constraints.
-2. `.ai/workflows/` — canonical procedure.
-3. `.ai/reference/` and executable templates — technical implementation.
-4. `.ai/skills/` — heuristics.
-5. `.ai/memories/` — context and thin pointers only.
+1. `ai/rules/` — hard constraints.
+2. `ai/workflows/` — canonical procedure.
+3. `ai/reference/` and executable templates — technical implementation.
+4. `ai/skills/` — heuristics.
+5. `ai/memories/` — context and thin pointers only.
 
 A lower layer cannot override a higher layer. Conflicts within the same layer require evidence or user decision.
 
