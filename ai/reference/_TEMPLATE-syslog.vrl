@@ -1,0 +1,221 @@
+# =============================================================================
+# GENERIC SYSLOG PARSER TEMPLATE — fully-regex reference
+# -----------------------------------------------------------------------------
+# Purpose: a vendor-agnostic skeleton for syslog parsers. Everything here is
+# generic boilerplate EXCEPT the two boxed "EDIT HERE" zones. To fork a new
+# vendor parser:
+#   1. Copy this file → vrl-parsers/<vendor>/<vendor>-syslog.vrl
+#   2. EDIT HERE ① — swap the header regex to match the vendor's line format.
+#   3. EDIT HERE ② — set observer identity and the lowercase vendor route.
+#   4. (Optional) add body extraction only for useful native fields.
+#   5. Validate truthful IP mappings; apply the primary-parser endpoint fallback only after extraction.
+#
+# Design rules:
+#   - Preserve one raw representation: full header + body in .event.original;
+#     delete .message after capture to avoid duplicate storage.
+#   - Header + body parse defaults to the flat vendor index. Finite typed/module
+#     routes are optional; large module sets require bounded groups.
+#   - Header success/body failure routes to vendor-other. Header failure routes
+#     to failed-parse. Unknown/unclassified never uses -unknown.
+#   - Severity: vendor header tag preferred, PRI-derived value as fallback,
+#     so even tag-less generic syslog gets event.severity.
+#   - All timestamps stored UTC; display TZ handled in Kibana, not here.
+# Author: Narendra
+# Version: template-1.2
+# Last Updated: 2026-09-05
+# Changelog: preserve raw/endpoint objects; relay-first time (#108); canonical failure field.
+# =============================================================================
+
+# --- 1. SAVE ORIGINAL MESSAGE ---
+original_msg = string!(.message)
+.event.original = original_msg
+
+# Strip leading syslog PRI <NNN> (some collectors keep it in the raw line) and
+# trailing whitespace/newlines (socket sources append \n / \n\n) BEFORE header
+# parsing — Rust regex `.` excludes newlines and `$` = absolute end-of-string,
+# so a trailing newline would break the (?P<body>.*)$ anchor.
+# PRI = facility*8 + severity → severity = PRI mod 8 (RFC 5424). Kept as a
+# fallback severity for when the header has no vendor severity tag.
+_pri_sev_str = ""
+_parse_msg = replace(original_msg, r'\xEF\xBB\xBF|\x00', "")
+_parse_msg = strip_whitespace(_parse_msg)
+_pri_m, _pri_e = parse_regex(_parse_msg, r'^<(?P<pri>\d{1,3})>')
+if _pri_e == null {
+    _pri_v, _pri_ve = to_int(_pri_m.pri)
+    if _pri_ve == null {
+        .log.syslog.priority = _pri_v
+        _pri_sev_str = to_string(mod(_pri_v, 8))
+    }
+    _parse_msg = replace(_parse_msg, r'^<\d{1,3}>', "")
+}
+
+# --- 2. PARSE SYSLOG HEADER (Adapter Layer) ---
+_parse_ok = false
+_is_relay = false
+_sev_str = ""
+_body = ""
+_device_ts_str = ""
+
+# ╔═══════════════════════════════════════════════════════════════════════════╗
+# ║ EDIT HERE ① — VENDOR HEADER REGEX                                          ║
+# ║ THE single per-vendor line. Swap the regex to match the vendor's envelope. ║
+# ╚═══════════════════════════════════════════════════════════════════════════╝
+# Named groups the downstream code consumes (keep these names):
+#   ts1  (required) — primary timestamp: relay receive-ts OR device clock.
+#   f2   (required) — device IP (relay) or hostname (direct).
+#   ts2  (optional) — device clock; present ONLY in relay/forwarded format.
+#   sev  (optional) — vendor severity digit (e.g. the N in %FTD-N-MSGID).
+#                     Omit it and severity falls back to the PRI value.
+#   body (required) — everything after the header; parse from local _body only.
+#
+# ── COMMON PATTERNS (uncomment ONE, or adapt) ───────────────────────────────
+# (a) ISO-8601 appliance, relay-or-direct + optional vendor tag (FTD/ASA-like):
+#     r'(?i)^(?P<ts1>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\S*)\s+(?P<f2>\S+)\s+:\s+(?:(?P<ts2>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\S*):\s+)?(?:%\w+-(?:[a-zA-Z]*-)?(?P<sev>\d+)-\w+:\s*)?(?P<body>.*)$'
+# (b) RFC 5424:  <pri stripped already> 1 {ts} {host} {app} {pid} {msgid} {sd} {msg}
+#     r'^1\s+(?P<ts1>\S+)\s+(?P<f2>\S+)\s+(?P<app>\S+)\s+\S+\s+\S+\s+(?:\[.*?\]|-)\s*(?P<body>.*)$'
+# (c) RFC 3164 BSD:  {Mmm dd HH:MM:SS} {host} {tag}: {msg}   (no ts2/sev)
+#     r'^(?P<ts1>[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2})\s+(?P<f2>\S+)\s+\S+?:\s*(?P<body>.*)$'
+# ─────────────────────────────────────────────────────────────────────────────
+_p, _e = parse_regex(_parse_msg,
+    r'(?i)^(?P<ts1>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\S*)\s+(?P<f2>\S+)\s+:\s+(?:(?P<ts2>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\S*):\s+)?(?:%\w+-(?:[a-zA-Z]*-)?(?P<sev>\d+)-\w+:\s*)?(?P<body>.*)$')
+# ╚══ END EDIT HERE ① ══════════════════════════════════════════════════════════
+
+if _e == null {
+    _parse_ok = true
+    _ts1 = string(_p.ts1) ?? ""
+    _ts2 = string(_p.ts2) ?? ""
+    _f2 = string(_p.f2) ?? ""
+    _sev_str = string(_p.sev) ?? ""
+    _body = string(_p.body) ?? ""
+
+    if _ts2 != "" {
+        # Relay/forwarded: ts1 = relay receive-ts, f2 = sending device IP, ts2 = device clock
+        _is_relay = true
+        if is_ipv4(_f2) { .observer.ip = [_f2] }
+        _recv_ts_str = replace(upcase(_ts1), "Z", "+0000")
+        # A timezone-less value needs documented device configuration, not assumed UTC.
+        _syslog_ts, _syslog_ts_err = parse_timestamp(_recv_ts_str, "%Y-%m-%dT%H:%M:%S%.f%z")
+        if _syslog_ts_err == null { .syslog_timestamp = _syslog_ts }
+        _device_ts_str = _ts2
+    } else {
+        # Direct: ts1 = device clock, f2 = hostname (or IP)
+        if is_ipv4(_f2) { .observer.ip = [_f2] } else { .observer.hostname = _f2 }
+        _device_ts_str = _ts1
+    }
+}
+
+if !_parse_ok {
+    .parsed_status = "failure"
+    .parse_error = "Header regex failed — does not match syslog header"
+    .event.dataset = "vendor"             # EDIT HERE ②: lowercase vendor
+    .index_name = "failed-parse"
+}
+
+# --- 3. DEVICE TIMESTAMP ---
+# NOTE: the format string below is for ISO-8601. If your header regex uses a
+# BSD timestamp (pattern c), swap parse_timestamp format to "%b %e %H:%M:%S"
+# (year-less → Vector assumes current year).
+if _parse_ok {
+    _dts = replace(upcase(_device_ts_str), "Z", "+0000")
+    # No implicit timezone; resolve from documented configuration before parsing.
+    _dev_ts, _dev_ts_err = parse_timestamp(_dts, "%Y-%m-%dT%H:%M:%S%.f%z")
+    if _dev_ts_err == null {
+        if _is_relay { .event.created = _dev_ts } else { .syslog_timestamp = _dev_ts }
+    }
+}
+
+# --- 4. SEVERITY (header tag preferred, PRI-derived fallback) ---
+# Runs regardless of _parse_ok so generic/failed-parse syslog still gets severity.
+_sev_final = _sev_str
+if _sev_final == "" { _sev_final = _pri_sev_str }
+if _sev_final != "" {
+    _sev_val, _sev_err = to_int(_sev_final)
+    if _sev_err == null { .event.severity = _sev_val }
+
+    # Syslog severity class (RFC 5424)
+    if _sev_final == "0" { .event.severity_class = "Emergency"
+    } else if _sev_final == "1" { .event.severity_class = "Alert"
+    } else if _sev_final == "2" { .event.severity_class = "Critical"
+    } else if _sev_final == "3" { .event.severity_class = "Error"
+    } else if _sev_final == "4" { .event.severity_class = "Warning"
+    } else if _sev_final == "5" { .event.severity_class = "Notice"
+    } else if _sev_final == "6" { .event.severity_class = "Informational"
+    } else if _sev_final == "7" { .event.severity_class = "Debug" }
+}
+
+# --- 5. ECS IDENTITY + ROUTING ---
+.observer.vendor = "VENDOR"          # e.g. "Cisco"
+.observer.product = "PRODUCT"        # e.g. "Firepower Threat Defense"
+if _parse_ok {
+    # ╔═══════════════════════════════════════════════════════════════════════╗
+    # ║ EDIT HERE ② — VENDOR IDENTITY + DEFAULT ROUTE                          ║
+    # ╚═══════════════════════════════════════════════════════════════════════╝
+    .event.dataset = "vendor"            # lowercase vendor/device name
+    .index_name = "vendor"               # default: flat vendor/device index
+    # ╚══ END EDIT HERE ② ════════════════════════════════════════════════════
+
+    if _body != "" {
+        .parsed_status = "success"
+    } else {
+        .parsed_status = "failure"
+        .parse_error = "Syslog body is empty or unclassified"
+        .index_name = "vendor-other"      # EDIT HERE ②: lowercase vendor
+    }
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OPTIONAL: body field extraction. If a vendor needs promoted fields (5-tuple,
+# event.action, native type/module), add a branch here,
+# e.g.:
+#   if _parse_ok {
+#       _kv = parse_key_value(_body, field_delimiter: ", ", key_value_delimiter: ": ") ?? {}
+#       if is_ipv4(string(_kv.SrcIP) ?? "") { .source.ip = _kv.SrcIP }
+#       ...
+#   }
+# Only promote defensible vendor fields. Optional routing must use a finite set:
+#   .type = "traffic"
+#   .event.dataset = "vendor.traffic"
+#   .index_name = "vendor-traffic"
+# Unknown/unclassified routes to vendor-other. Never concatenate a raw module
+# into index_name. Group large module catalogs into bounded categories.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# --- 6. DEFAULTS ---
+.parser_version = "VERSION"
+.ecs.version = "8.11.0"
+# Primary-parser endpoint fallback (not vendor evidence).
+for_each(["source", "destination"]) -> |_i, role| {
+    ip = string(get!(., [role, "ip"])) ?? ""
+    port = get!(., [role, "port"])
+    if !is_ipv4(ip) && !is_ipv6(ip) { . = set!(., [role, "ip"], "0.0.0.0") }
+    if !is_integer(port) || (to_int(port) ?? -1) < 0 || (to_int(port) ?? -1) > 65535 { . = set!(., [role, "port"], 0) }
+}
+
+# --- 7. CLEANUP ---
+# This template consumes message as the selected envelope; no vendor merge occurs.
+del(.message) # Exact selected input remains in event.original.
+# Preserve host/file: field names alone do not establish collector ownership.
+
+# --- 8. TIMESTAMP (concern #108) ---
+# Relay-first: syslog header time wins (NTP-synced relay > drifting device clock).
+# Device time stays preserved in .event.created. Fallback only if header missing/invalid.
+# Keep unresolved header time out of .syslog_timestamp so it cannot win.
+."@timestamp" = now()
+if is_timestamp(.syslog_timestamp) {
+    .timestamp = .syslog_timestamp
+} else if is_timestamp(.event.created) {
+    .timestamp = .event.created
+}
+
+# --- 9. OFFICE HOURS DETECTION (Asia/Jakarta, Mon–Fri 08:00–18:00) ---
+_ts_oh = ."@timestamp"
+if exists(.timestamp) && is_timestamp(.timestamp) { _ts_oh = .timestamp }
+_oh_parts = split(format_timestamp!(_ts_oh, format: "%u %H", timezone: "Asia/Jakarta"), " ", limit: 2)
+_dow = to_int!(_oh_parts[0])
+_hour = to_int!(_oh_parts[1])
+
+if _dow >= 1 && _dow <= 5 && _hour >= 8 && _hour < 18 {
+    .office_hours_status = "within"
+} else {
+    .office_hours_status = "outside"
+}
